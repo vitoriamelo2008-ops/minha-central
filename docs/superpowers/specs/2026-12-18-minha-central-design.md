@@ -1,6 +1,6 @@
 # Minha central — desenho do projeto
 
-Status: **aguardando aprovação da Vic**. Fonte de verdade do conteúdo: `referencia/BRIEFING.md`. Fonte visual: `referencia/prototipo/` e `referencia/referencias/`.
+Status: **aguardando aprovação da Vic** (escolhas de visual já feitas, abaixo). Fonte de verdade do conteúdo: `referencia/BRIEFING.md`. Fonte visual: `referencia/prototipo/` e `referencia/referencias/`.
 
 ## Intenção
 Um planner + painel pessoal da Vic (18 anos, Psicologia, vários negócios digitais pequenos) em um site só, estilo toldo rosa listrado + papel creme + adesivos vintage, com o jeitinho dela. Uso diário no tablet (em pé e com teclado). Finanças é a parte mais importante.
@@ -41,10 +41,14 @@ Visual diferente das referências; segredos ou CPF/agência/conta/cartão em tel
 6. Integrações, uma por vez: Windsor.ai, Google Agenda, Shopee, Porquim IA, Claude no app.
 7. Agentes, quando a Vic entregar o briefing deles.
 
+## Escolhas da Vic (18/12/2026)
+- Cor principal: **lilás** (listra do toldo #C9BBEE). Minha decisão técnica: trocar as variáveis rosa do protótipo por lilás e escurecer o tom de destaque (botões e textos) até passar contraste AA; o modo escuro segue a mesma troca.
+- Título: **Meu cantinho**.
+- Adesivos favoritos: **borboleta, laço, lua, margarida** (usar com mais destaque; os outros 18 continuam disponíveis). Em que tela cada um aparece: decisão minha na fase 1, ela ajusta depois.
+
 ## Em aberto (só a Vic sabe)
-- Modelo do tablet; cor favorita; nome/frase do título; quais adesivos onde.
+- Modelo do tablet.
 - Mercado Pago: quantas parcelas restam e de quanto; valor do celular; Pix de Rhanielle Viana Daniel e Michele Alves da Silva Lima Melo (cliente, reembolso ou outro); Mvic entra em Negócios como "cliente"?
-- Meu palpite (ajustável): cor-base é o rosa do protótipo até ela dizer outra.
 
 ## O que fica a cargo de quem constrói
 Estrutura de pastas, nomes de componentes, esquema SQL exato das coleções (derivado da tabela do briefing), escolha de biblioteca de gráficos/sparklines.
