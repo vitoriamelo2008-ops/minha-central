@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-};
+// App pessoal, renderizado por pedido: o gerador ligava cacheComponents, que exige envolver
+// cada leitura de URL em Suspense. Desligado de propósito (decisão da fase 1).
+const nextConfig: NextConfig = {};
 
 export default nextConfig;

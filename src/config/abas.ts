@@ -22,6 +22,7 @@ export const ABAS: Aba[] = [
   {
     id: "agentes", nome: "Agentes", titulo: ["sua empresa de", "agentes"],
     icone: '<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="17" r="3"/><path d="M9.5 9.5l1.5 5M14.5 9.5L13 14.5"/>',
+    subs: [{ id: "mapa", nome: "Mapa" }, { id: "lista", nome: "Quem faz o quê" }, { id: "pedir", nome: "Pedir algo" }],
     vazio: "Os agentes ficam em stand-by por enquanto. Quando você liberar, a chefe distribui o trabalho e pede a sua aprovação.",
     adesivos: [{ nome: "laco", x: "90%", y: "8px", tam: 62, giro: 14 }],
   },

@@ -13,7 +13,7 @@ describe("abas", () => {
     expect(n("digital")).toBe(5);
     expect(n("agenda")).toBe(5);
     expect(n("financas")).toBe(8);
-    expect(acharAba("agentes").subs).toBeUndefined();
+    expect(n("agentes")).toBe(3);
   });
   it("aba inexistente cai em Início", () => {
     expect(acharAba("xyz").id).toBe("inicio");
@@ -22,6 +22,6 @@ describe("abas", () => {
   it("sub-aba inválida cai na primeira", () => {
     expect(acharSub(acharAba("digital"), "nada")).toBe("pauta");
     expect(acharSub(acharAba("digital"), "shopee")).toBe("shopee");
-    expect(acharSub(acharAba("agentes"), "x")).toBeUndefined();
+    expect(acharSub(acharAba("leituras"), "x")).toBeUndefined();
   });
 });
