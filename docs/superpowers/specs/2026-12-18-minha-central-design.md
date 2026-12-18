@@ -46,8 +46,9 @@ Visual diferente das referências; segredos ou CPF/agência/conta/cartão em tel
 - Título: **Meu cantinho**.
 - Adesivos favoritos: **borboleta, laço, lua, margarida** (usar com mais destaque; os outros 18 continuam disponíveis). Em que tela cada um aparece: decisão minha na fase 1, ela ajusta depois.
 
+- Tablet: **Redmi Pad 2** (11", 2560x1600). Estimativa minha de tamanho útil em CSS: ~800 px em pé e ~1280 px deitado (a confirmar no aparelho). Alvos de teste: 800x1280, 1280x800 e celular ~390 px.
+
 ## Em aberto (só a Vic sabe)
-- Modelo do tablet.
 - Mercado Pago: quantas parcelas restam e de quanto; valor do celular; Pix de Rhanielle Viana Daniel e Michele Alves da Silva Lima Melo (cliente, reembolso ou outro); Mvic entra em Negócios como "cliente"?
 
 ## O que fica a cargo de quem constrói
