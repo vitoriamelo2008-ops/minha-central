@@ -109,7 +109,7 @@ function Agentes({ sub, setor }: { sub?: string; setor?: string }) {
       </section>
     );
   return (
-    <div className="split" style={{ gridTemplateColumns: "minmax(0,1fr) 340px" }}>
+    <div className="agentes-split">
       <section className="card">
         <div className="hd"><h2>a empresa <i>da Vic</i></h2></div>
         <div className="orbit">

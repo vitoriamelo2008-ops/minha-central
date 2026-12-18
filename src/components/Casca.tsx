@@ -4,7 +4,7 @@ import { Adesivo } from "./Adesivo";
 import { Menu } from "./Menu";
 
 function dataDeHoje() {
-  return new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Sao_Paulo" }).format(new Date());
+  return new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "numeric", month: "short", timeZone: "America/Sao_Paulo" }).format(new Date());
 }
 
 export function Casca({ aba, children }: { aba: Aba; children: ReactNode }) {
