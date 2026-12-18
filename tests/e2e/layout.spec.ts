@@ -16,6 +16,10 @@ for (const tela of telas) {
         test(`${aba.id}: sem rolagem lateral e alvos de toque grandes`, async ({ page }) => {
           await page.goto(`/${aba.id}`);
           await expect(page.locator("h1")).toContainText(aba.titulo[0]);
+          // mede o estado de repouso: espera terminar as animações de entrada (as infinitas seguem)
+          await page.evaluate(() =>
+            Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished)),
+          );
           const largura = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
           expect(largura[0]).toBeLessThanOrEqual(largura[1]);
           const pequenos = await page.evaluate(() =>

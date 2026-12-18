@@ -9,7 +9,7 @@ export function NumeroPix({ texto, className = "" }: { texto: string; className?
   chars.forEach((c, i) => {
     (PIXFONT[c] ?? PIXFONT[" "]).split(" ").forEach((linha, y) =>
       [...linha].forEach((b, x) => {
-        if (b === "1") pontos.push(<circle key={`${i}-${x}-${y}`} cx={i * passo + x + 0.5} cy={y + 0.5} r={0.42} fill="currentColor" />);
+        if (b === "1") pontos.push(<circle key={`${i}-${x}-${y}`} cx={i * passo + x + 0.5} cy={y + 0.5} r={0.42} fill="currentColor" style={{ animationDelay: `${300 + i * 90 + (x + y) * 14}ms` }} />);
       }),
     );
   });

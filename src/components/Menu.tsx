@@ -11,6 +11,11 @@ export function Menu({ atual }: { atual: string }) {
   const router = useRouter();
 
   useEffect(() => {
+    const t = setTimeout(() => document.documentElement.classList.add("pronto"), 400);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
     function tecla(e: KeyboardEvent) {
       if (!e.altKey || e.ctrlKey || e.metaKey || emCampo(document.activeElement)) return;
       const m = /^Digit([1-9])$/.exec(e.code);
