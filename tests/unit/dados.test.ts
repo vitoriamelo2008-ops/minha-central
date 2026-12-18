@@ -8,7 +8,7 @@ function falso() {
   const removidos: unknown[] = [];
   const cliente = {
     from: () => ({
-      select: (_c: string) => ({
+      select: () => ({
         eq: (_k: string, col: string) => ({
           then: (ok: (r: unknown) => void) => ok({ data: [...linhas].filter(([k]) => k.startsWith(col + "|")).map(([k, data]) => ({ id: k.split("|")[1], data })), error: null }),
           eq: (_k2: string, id: string) => ({ maybeSingle: async () => ({ data: linhas.has(`${col}|${id}`) ? { data: linhas.get(`${col}|${id}`) } : null, error: null }) }),

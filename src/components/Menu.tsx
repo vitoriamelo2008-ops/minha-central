@@ -7,7 +7,7 @@ import { ABAS } from "@/config/abas";
 const emCampo = (el: Element | null) =>
   !!el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || (el as HTMLElement).isContentEditable);
 
-export function Menu({ atual }: { atual: string }) {
+export function Menu({ atual, comSair = false }: { atual: string; comSair?: boolean }) {
   const router = useRouter();
 
   useEffect(() => {
@@ -46,6 +46,13 @@ export function Menu({ atual }: { atual: string }) {
           </Link>
         ))}
       </nav>
+      {comSair && (
+        <form action="/sair" method="post" className="sair">
+          <button type="submit" className="theme" aria-label="Sair" title="Sair">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5a2 2 0 00-2 2v12a2 2 0 002 2h4M16 8l4 4-4 4M20 12H9" /></svg>
+          </button>
+        </form>
+      )}
       <button className="theme" type="button" onClick={alternarTema} aria-label="Alternar claro e escuro">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" /></svg>
       </button>

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Aba } from "@/config/abas";
 import { Adesivo } from "./Adesivo";
+import { configSupabase } from "@/lib/supabase/config";
 import { Menu } from "./Menu";
 
 function dataDeHoje() {
@@ -11,7 +12,7 @@ export function Casca({ aba, children }: { aba: Aba; children: ReactNode }) {
   return (
     <div className="app">
       <a className="skip" href="#conteudo">Ir para o conteúdo</a>
-      <Menu atual={aba.id} />
+      <Menu atual={aba.id} comSair={!!configSupabase()} />
       <div className="main">
         <div className="top">
           <header className="awning" aria-hidden="true" />

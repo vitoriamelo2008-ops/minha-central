@@ -107,7 +107,7 @@ h1,h2,h3,p{margin:0}
 .btn.sm{padding:6px 14px;min-height:38px;font-size:13px}
 .ib{border:0;background:var(--surface2);width:40px;height:40px;border-radius:50%;font:700 20px var(--body);color:var(--ink);display:grid;place-items:center;flex:none}
 .ib.add{background:var(--accent);color:var(--on-accent)}
-input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{width:100%;border:2px solid var(--line);background:var(--surface2);border-radius:16px;padding:10px 14px;min-height:46px}
+input[type=text],input[type=email],input[type=number],input[type=date],input[type=time],textarea,select{width:100%;border:2px solid var(--line);background:var(--surface2);border-radius:16px;padding:10px 14px;min-height:46px}
 textarea{min-height:92px;resize:vertical}
 label.f{display:block;font:700 12.5px var(--body);color:var(--muted);margin-bottom:4px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -292,3 +292,13 @@ img.st[src*="brilho"],img.st[src*="estrela"]{animation:flutuar 4s ease-in-out in
 
 /* Respeita "remover animações" do aparelho: tudo fica parado e visível. Deve ficar por último. */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ---- tela de entrar ---- */
+.login{min-height:100vh;display:grid;align-content:start;gap:0;padding:14px 18px 40px;max-width:560px;margin:0 auto}
+.login-toldo{height:96px}
+.login-card{margin-top:-30px;position:relative;z-index:2;display:grid;gap:14px;padding:26px 22px}
+.login-card h1{font:800 clamp(34px,8vw,46px)/1 var(--display);letter-spacing:-.03em}
+.login-card h1 i{font:italic 400 1.12em var(--serif);color:var(--accent)}
+.login-st{position:absolute;right:14px;top:-34px}
+.rail .sair{margin:0;display:contents}
+.rail .sair .theme{margin-top:8px}
