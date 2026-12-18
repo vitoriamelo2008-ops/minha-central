@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 228 228" width="600" height="600"><defs><filter id="die" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="dilate" radius="6" result="d"/><feGaussianBlur in="d" stdDeviation=".9" result="db"/>
+<feFlood flood-color="#ffffff"/><feComposite in2="db" operator="in" result="wb"/>
+<feGaussianBlur in="d" stdDeviation="3.2" result="sh"/><feOffset in="sh" dy="3" result="sh2"/><feFlood flood-color="#6b3552" flood-opacity=".28"/><feComposite in2="sh2" operator="in" result="shadow"/>
+<feMerge><feMergeNode in="shadow"/><feMergeNode in="wb"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#die)"><defs><radialGradient id="ch1" cx=".35" cy=".3" r=".85" ><stop offset="0" stop-color="#FFE58A"/><stop offset="1" stop-color="#C98A24"/></radialGradient></defs>
+<g transform="rotate(-35 100 100)"><circle cx="48" cy="100" r="30" fill="url(#ch1)" stroke="#4a3320" stroke-width="3"/><circle cx="48" cy="100" r="14" fill="#fff" stroke="#4a3320" stroke-width="2.4"/>
+<rect x="76" y="94" width="96" height="12" rx="5" fill="url(#ch1)" stroke="#4a3320" stroke-width="3"/>
+<path d="M140 106 v22 h10 v-22 M158 106 v16 h10 v-16" fill="url(#ch1)" stroke="#4a3320" stroke-width="2.8" stroke-linejoin="round"/><circle cx="90" cy="100" r="3" fill="#4a3320"/></g></g></svg>
