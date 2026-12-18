@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 228 228" width="600" height="600"><defs><filter id="die" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="dilate" radius="6" result="d"/><feGaussianBlur in="d" stdDeviation=".9" result="db"/>
+<feFlood flood-color="#ffffff"/><feComposite in2="db" operator="in" result="wb"/>
+<feGaussianBlur in="d" stdDeviation="3.2" result="sh"/><feOffset in="sh" dy="3" result="sh2"/><feFlood flood-color="#6b3552" flood-opacity=".28"/><feComposite in2="sh2" operator="in" result="shadow"/>
+<feMerge><feMergeNode in="shadow"/><feMergeNode in="wb"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#die)"><defs><radialGradient id="sr1" cx=".35" cy=".3" r=".85" ><stop offset="0" stop-color="#FFD6E6"/><stop offset="1" stop-color="#E985AE"/></radialGradient></defs><path d="M100 8 Q108 92 192 100 Q108 108 100 192 Q92 108 8 100 Q92 92 100 8Z" fill="url(#sr1)" stroke="#4a3320" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="100" cy="100" r="9" fill="#fff" opacity=".75"/></g></svg>
