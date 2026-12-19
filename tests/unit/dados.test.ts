@@ -80,4 +80,19 @@ describe("dados", () => {
     await expect(d.put("tarefas", "t1", { texto: "x" })).rejects.toThrow("Não consegui salvar agora");
     expect(d.get("tarefas")).toEqual([]);
   });
+
+  it("duas telas ouvindo a mesma coleção usam um só canal, fechado só quando a última sai", async () => {
+    const f = falso();
+    let canais = 0;
+    const orig = (f.cliente as unknown as { channel: () => unknown }).channel;
+    (f.cliente as unknown as { channel: () => unknown }).channel = () => { canais++; return (orig as () => unknown)(); };
+    const d = criarDados(f.cliente);
+    const a = d.listen("tarefas", () => {});
+    const b = d.listen("tarefas", () => {});
+    expect(canais).toBe(1);
+    a();
+    expect(f.removidos.length).toBe(0);
+    b();
+    expect(f.removidos.length).toBe(1);
+  });
 });

@@ -4,7 +4,9 @@ import { ABAS, acharAba, acharSub } from "@/config/abas";
 import { CHEFE, SETORES, type Agente } from "@/config/agentes";
 import { Adesivo } from "@/components/Adesivo";
 import { Casca } from "@/components/Casca";
-import { NumeroPix } from "@/components/NumeroPix";
+import { ResumoInicio } from "@/components/ResumoInicio";
+import { Tarefas } from "@/components/Tarefas";
+import { VerDepois } from "@/components/VerDepois";
 import { SubAbas } from "@/components/SubAbas";
 
 type Busca = Record<string, string | string[] | undefined>;
@@ -41,28 +43,13 @@ function Conteudo({ id, sub }: { id: string; sub?: string }) {
   const nomeSub = aba.subs?.find((s) => s.id === sub)?.nome;
   return (
     <div className="grid" style={{ gap: 16 }}>
-      {id === "inicio" && sub === "resumo" && <Resumo />}
-      <section className="card">
+      {id === "inicio" && sub === "resumo" && <ResumoInicio />}
+      {id === "inicio" && sub === "tarefas" && <section className="card"><div className="hd"><h2>suas <i>tarefas</i></h2></div><Tarefas /></section>}
+      {id === "inicio" && sub === "ver-depois" && <section className="card"><div className="hd"><h2>pra ver <i>depois</i></h2></div><VerDepois /></section>}
+      {id === "inicio" ? null : <section className="card">
         <div className="hd"><h2>{nomeSub ?? aba.nome} <i>em breve</i></h2><span className="tag ex">esqueleto</span></div>
         <p className="empty">{aba.vazio}</p>
-      </section>
-    </div>
-  );
-}
-
-function diasPara2027() {
-  const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
-  const ms = Date.parse("2027-01-01") - Date.parse(hoje);
-  return Math.max(0, Math.round(ms / 86400000));
-}
-
-function Resumo() {
-  return (
-    <div className="grid g4">
-      <div className="tile t-butter"><Adesivo nome="margarida" className="stk" /><div className="lb">tarefas de hoje<small>nada por aqui ainda</small></div><NumeroPix texto="0" className="big" /></div>
-      <div className="tile t-lilac"><Adesivo nome="livro" className="stk" /><div className="lb">ofensiva de leitura<small>dias seguidos</small></div><NumeroPix texto="0" className="big" /></div>
-      <div className="tile t-rose"><Adesivo nome="laco" className="stk" /><div className="lb">rumo a 2027<small>dias que faltam</small></div><NumeroPix texto={String(diasPara2027())} className="big" /></div>
-      <div className="tile t-mint"><Adesivo nome="lua" className="stk" /><div className="lb">precisa de você<small>tudo em dia</small></div><NumeroPix texto="0" className="big" /></div>
+      </section>}
     </div>
   );
 }

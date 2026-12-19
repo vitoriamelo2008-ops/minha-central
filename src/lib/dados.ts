@@ -54,24 +54,34 @@ export function criarDados(sb: ClienteDados) {
     avisar(col);
   }
 
+  const canais = new Map<string, { canal: ReturnType<ClienteDados["channel"]> }>();
+
   /** Entrega a lista atual e depois cada mudança (inclusive de outro aparelho). Devolve a função que cancela. */
   function listen(col: string, fn: (l: Registro[]) => void): () => void {
     let set = ouvintes.get(col);
     if (!set) ouvintes.set(col, (set = new Set()));
     set.add(fn);
     carregar(col).catch(() => fn(get(col)));
-    const canal = sb
-      .channel(`registros-${col}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "registros", filter: `col=eq.${col}` }, (p: unknown) => {
-        const m = p as Mudanca;
-        if (m.eventType === "DELETE" && m.old.id) colecao(col).delete(m.old.id);
-        else if (m.new.id) colecao(col).set(m.new.id, m.new.data ?? {});
-        avisar(col);
-      })
-      .subscribe();
+    // Um canal só por coleção: duas telas ouvindo a mesma coleção não podem criar dois canais com o mesmo nome.
+    if (!canais.has(col)) {
+      const canal = sb
+        .channel(`registros-${col}`)
+        .on("postgres_changes", { event: "*", schema: "public", table: "registros", filter: `col=eq.${col}` }, (p: unknown) => {
+          const m = p as Mudanca;
+          if (m.eventType === "DELETE" && m.old.id) colecao(col).delete(m.old.id);
+          else if (m.new.id) colecao(col).set(m.new.id, m.new.data ?? {});
+          avisar(col);
+        })
+        .subscribe();
+      canais.set(col, { canal });
+    }
     return () => {
       set.delete(fn);
-      sb.removeChannel(canal);
+      if (set.size === 0) {
+        const c = canais.get(col);
+        if (c) sb.removeChannel(c.canal);
+        canais.delete(col);
+      }
     };
   }
 

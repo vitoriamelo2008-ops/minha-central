@@ -291,6 +291,16 @@ img.st[src*="brilho"],img.st[src*="estrela"]{animation:flutuar 4s ease-in-out in
 @keyframes orbitar{0%,100%{translate:0 0}50%{translate:0 -7px}}
 
 /* Respeita "remover animações" do aparelho: tudo fica parado e visível. Deve ficar por último. */
+/* Início: tarefas e pra ver depois */
+.ck{width:44px;height:44px;flex:none;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.ck span{width:26px;height:26px;border-radius:9px;border:2px solid var(--accent);background:var(--surface);display:grid;place-items:center;font:800 16px var(--body);color:var(--on-accent);transition:background-color .25s,scale .3s cubic-bezier(.34,1.56,.64,1)}
+.ck[aria-checked=true] span{background:var(--accent);scale:1.1}
+.ck:active span{scale:.85}
+.item .tx{overflow-wrap:anywhere}
+.item.entra{animation:subir .45s cubic-bezier(.22,1,.36,1) both}
+.item .ib{width:44px;height:44px}
+.ib.add{width:46px;height:46px}
+.aviso{margin-top:10px;padding:10px 14px;border-radius:14px;background:var(--rose-soft);color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* ---- tela de entrar ---- */
