@@ -49,7 +49,7 @@ Visual diferente das referências; segredos ou CPF/agência/conta/cartão em tel
 - Tablet: **Redmi Pad 2** (11", 2560x1600). Estimativa minha de tamanho útil em CSS: ~800 px em pé e ~1280 px deitado (a confirmar no aparelho). Alvos de teste: 800x1280, 1280x800 e celular ~390 px.
 
 ## Em aberto (só a Vic sabe)
-- Mercado Pago: quantas parcelas restam e de quanto; valor do celular; Pix de Rhanielle Viana Daniel e Michele Alves da Silva Lima Melo (cliente, reembolso ou outro); Mvic entra em Negócios como "cliente"?
+- RESOLVIDO em 19/12: empréstimo do Mercado Pago = 5 × R$ 91,49, 1 paga, restam 4. Os dois Pix são das patroas (suporte da Shopee e a mãe, dona da Mvic, que paga aos sábados): entram em Negócios como entrada "cliente/patroa". Ainda falta: valor do celular.
 
 ## O que fica a cargo de quem constrói
 Estrutura de pastas, nomes de componentes, esquema SQL exato das coleções (derivado da tabela do briefing), escolha de biblioteca de gráficos/sparklines.

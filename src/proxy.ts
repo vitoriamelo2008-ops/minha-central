@@ -7,5 +7,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Ignora arquivos estáticos (adesivos, imagens, ícones).
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|adesivos/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|offline.html|icons/|adesivos/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
 };

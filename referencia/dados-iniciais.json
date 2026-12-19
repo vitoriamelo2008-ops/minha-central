@@ -1,0 +1,27 @@
+{
+ "_nota": "Posição em 18/12/2026. Sem CPF, agência ou número de conta. Lançamentos do dia a dia entram por importação de extrato.",
+ "cartoes": [
+  {"id":"mp","nome":"Mercado Pago","tipo":"cartao","limite":0,"fatura":0,"nota":"Conta com saldo R$ 0,89 e cofrinhos somando R$ 1.325,97."},
+  {"id":"nu","nome":"Nubank","tipo":"cartao","limite":0,"fatura":296.22,"venc":"26","nota":"Fatura de janeiro: só a 2ª parcela da renegociação."},
+  {"id":"c6","nome":"C6 (Pix)","tipo":"conta","fatura":0,"nota":"Saldo zerado. C6 Átomos: 0,37 pts."}
+ ],
+ "dividas": [
+  {"id":"mp-emprestimo","nome":"Empréstimo Mercado Pago","valor":97,"parcelas":4,"pagas":0,"falta":365.96,"nota":"valor mostrado no app; confirmar parcelas restantes"},
+  {"id":"nubank-theus","nome":"Fatura Nubank do Theus (gastos juntos)","valor":915.84,"parcelas":1,"pagas":0,"falta":915.84,"nota":"abater quando o Theus pagar a parte dele"}
+ ],
+ "parcelas": [
+  {"id":"nu-renegociacao","nome":"Renegociação de pendências","valor":296.22,"total":2,"pagas":1,"cartao":"Nubank"}
+ ],
+ "investimentos": [
+  {"id":"mp-virada","nome":"Mercado Pago · Cofrinho da virada, pro celular em janeiro (130% do CDI)","valor":1157.21},
+  {"id":"mp-emergencias","nome":"Mercado Pago · Emergências (115% do CDI)","valor":168.76}
+ ],
+ "metas": [
+  {"id":"meta-5mil","nome":"R$ 5 mil com o namorado","alvo":5000,"guardado":0,"prazo":"2027-03-31"}
+ ],
+ "milhas": [
+  {"id":"livelo","programa":"Livelo","pontos":0},{"id":"esfera","programa":"Esfera","pontos":0},
+  {"id":"smiles","programa":"Smiles","pontos":0},{"id":"latam","programa":"Latam Pass","pontos":0},
+  {"id":"c6-atomos","programa":"C6 Átomos","pontos":0.37}
+ ]
+}

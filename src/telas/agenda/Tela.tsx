@@ -1,7 +1,18 @@
 "use client";
 import type { PropsTela } from "@/telas/tipos";
+import { Semana } from "./Semana";
+import { Mes } from "./Mes";
+import { Compromissos } from "./Compromissos";
+import { Resumo } from "./Resumo";
+import { Fechar } from "./Fechar";
+import "./tela.css";
 
-// Esqueleto: será substituído pelo ajudante responsável (mantenha o nome e as props).
 export function Tela({ sub }: PropsTela) {
-  return <section className="card"><div className="hd"><h2>Agenda <i>{sub}</i></h2></div><p className="empty">Em construção.</p></section>;
+  switch (sub) {
+    case "mes": return <Mes />;
+    case "compromissos": return <Compromissos />;
+    case "resumo": return <Resumo />;
+    case "fechar": return <Fechar />;
+    default: return <Semana />;
+  }
 }

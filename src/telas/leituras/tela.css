@@ -1,0 +1,24 @@
+.lei-topo{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.lei-barra{margin:6px 0}
+.lei-form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));align-items:end}
+.lei-estante{display:flex;flex-wrap:wrap;gap:16px;padding:8px 2px 4px}
+.lei-livro{width:96px;display:grid;gap:6px;justify-items:center;text-align:center;background:transparent;border:0;padding:0;min-height:44px}
+.lei-livro span.lei-nome{font:700 12px var(--body);overflow-wrap:anywhere;line-height:1.2}
+.lei-capa{width:var(--w,64px);height:var(--h,92px);border-radius:6px;box-shadow:0 4px 10px rgba(60,20,40,.3);display:grid;place-items:center;overflow:hidden;flex:none;object-fit:cover}
+.lei-capa.lei-letra{font:800 calc(var(--w,64px)*.5) var(--display);color:#fff;background:hsl(var(--matiz) 55% 42%);border:2px solid hsl(var(--matiz) 55% 32%)}
+.lei-cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start}
+.lei-col h3{font:800 16px var(--display);margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.lei-cartao{background:var(--surface2);border-radius:18px;padding:12px 14px;display:grid;gap:8px;margin-bottom:10px;min-width:0}
+.lei-cartao .row{flex-wrap:nowrap;align-items:flex-start}
+.lei-titulo{font:800 16px/1.15 var(--display);overflow-wrap:anywhere}
+.lei-acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lei-acoes .btn{min-height:44px}
+.lei-estrela{width:44px;height:44px;font-size:18px}
+.lei-estrela[aria-pressed="true"]{background:var(--butter);color:var(--butter-ink)}
+.lei-semana{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lei-dia{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--display);border:3px solid var(--line);background:var(--surface2);color:var(--muted)}
+.lei-dia.ok{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.lei-dia.hoje{border-color:var(--rose)}
+.lei-meta{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.lei-meta .grow{flex:1;min-width:140px}
+.lei-item{overflow-wrap:anywhere}

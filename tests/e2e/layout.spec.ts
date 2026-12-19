@@ -18,7 +18,7 @@ for (const tela of telas) {
           await expect(page.locator("h1")).toContainText(aba.titulo[0]);
           // mede o estado de repouso: espera terminar as animações de entrada (as infinitas seguem)
           await page.evaluate(() =>
-            Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished)),
+            Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => 0))),
           );
           const largura = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
           expect(largura[0]).toBeLessThanOrEqual(largura[1]);

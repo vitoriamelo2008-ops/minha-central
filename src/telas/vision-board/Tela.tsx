@@ -1,7 +1,9 @@
 "use client";
 import type { PropsTela } from "@/telas/tipos";
+import { FotosProvider } from "./FotosProvider";
+import { Painel } from "./Painel";
 
-// Esqueleto: será substituído pelo ajudante responsável (mantenha o nome e as props).
-export function Tela({ sub }: PropsTela) {
-  return <section className="card"><div className="hd"><h2>Vision board <i>{sub}</i></h2></div><p className="empty">Em construção.</p></section>;
+export function Tela(_props: PropsTela) {
+  void _props;
+  return <FotosProvider><Painel /></FotosProvider>;
 }

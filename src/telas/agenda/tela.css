@@ -1,0 +1,37 @@
+.age-nav{justify-content:space-between}
+.age-titulo{text-align:center;font:800 16px var(--display);min-width:120px}
+.age-week{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.age-day{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:10px;min-height:200px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.age-day.hoje{border-color:var(--accent);background:var(--rose-soft)}
+.age-day h3{font:800 14px var(--display);display:flex;justify-content:space-between;align-items:baseline}
+.age-day h3 span{font:italic 400 16px var(--serif);color:var(--accent)}
+.age-item{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:4px 6px;font-size:13px;display:flex;gap:6px;align-items:center;min-width:0}
+.age-item.done .age-tx{text-decoration:line-through;color:var(--muted)}
+.age-ev{background:var(--butter);color:var(--butter-ink);border-radius:12px;padding:6px 8px;font-size:13px;overflow-wrap:anywhere}
+.age-tx{overflow-wrap:anywhere;min-width:0;flex:1}
+.age-place{border:2px dashed var(--accent);background:transparent;color:var(--accent);border-radius:12px;min-height:44px;font-weight:700}
+.age-anotar{min-height:44px;padding:6px 10px;margin-top:auto}
+.age-pool{border:0;text-align:left;width:100%}
+.age-pool[aria-pressed="true"]{outline:3px solid var(--accent)}
+.age-sub{margin-bottom:8px}
+.age-mes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:16px}
+.age-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.age-calh{text-align:center;font:700 12px var(--body);color:var(--muted)}
+.age-cal button{min-height:48px;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:4px;font:700 13px var(--body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.age-cal button[aria-pressed="true"]{border-color:var(--accent);background:var(--rose-soft)}
+.age-cal button.age-hoje{outline:2px solid var(--accent)}
+.age-dots{display:flex;gap:3px}
+.age-dot{display:block;width:7px;height:7px;border-radius:50%}
+.age-dot.ev{background:var(--accent)}
+.age-dot.it{background:var(--muted)}
+.age-hora{width:110px;flex:none}
+.age-form{display:grid;gap:12px}
+.age-lb{display:grid;gap:6px;font:700 13px var(--body)}
+.age-passados{margin-top:12px}
+.age-passados summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.age-saida{white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:700px){.age-mes{grid-template-columns:minmax(0,1fr)}}
+
+/* alvos de toque de pelo menos 44px */
+.ib,.btn.sm{min-height:44px}
+.ib{min-width:44px}

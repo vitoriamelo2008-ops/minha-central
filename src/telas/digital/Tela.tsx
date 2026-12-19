@@ -1,7 +1,18 @@
 "use client";
 import type { PropsTela } from "@/telas/tipos";
+import "./tela.css";
+import { Pauta } from "./Pauta";
+import { NovoPost } from "./NovoPost";
+import { Numeros } from "./Numeros";
+import { Clientes } from "./Clientes";
+import { Shopee } from "./Shopee";
 
-// Esqueleto: será substituído pelo ajudante responsável (mantenha o nome e as props).
 export function Tela({ sub }: PropsTela) {
-  return <section className="card"><div className="hd"><h2>Digital <i>{sub}</i></h2></div><p className="empty">Em construção.</p></section>;
+  switch (sub) {
+    case "novo-post": return <NovoPost />;
+    case "numeros": return <Numeros />;
+    case "clientes": return <Clientes />;
+    case "shopee": return <Shopee />;
+    default: return <Pauta />;
+  }
 }
