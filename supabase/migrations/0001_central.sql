@@ -1,5 +1,5 @@
 -- Minha central: banco da Vic. Seguro para rodar mais de uma vez.
--- Quem aplica é a Vic, no SQL Editor do Supabase (veja docs/SUPABASE.md).
+-- Aplicada no projeto Supabase da central em 19/12/2026 (ref snmemslfyxswtrzjpaxv), mais um ajuste de search_path.
 
 -- 1. Quem pode ter conta -------------------------------------------------------
 create table if not exists public.acesso_permitido (
@@ -35,7 +35,7 @@ create table if not exists public.registros (
 create index if not exists registros_user_col on public.registros (user_id, col);
 
 create or replace function public.registros_tocar() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = '' as $$
 begin new.atualizado_em := now(); return new; end $$;
 drop trigger if exists registros_tocar on public.registros;
 create trigger registros_tocar before update on public.registros
