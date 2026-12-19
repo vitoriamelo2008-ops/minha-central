@@ -7,6 +7,8 @@ import { Casca } from "@/components/Casca";
 import { ResumoInicio } from "@/components/ResumoInicio";
 import { Tarefas } from "@/components/Tarefas";
 import { VerDepois } from "@/components/VerDepois";
+import { TELAS } from "@/telas";
+import type { Modo } from "@/telas/tipos";
 import { SubAbas } from "@/components/SubAbas";
 
 type Busca = Record<string, string | string[] | undefined>;
@@ -33,20 +35,21 @@ export default async function PaginaAba({ params, searchParams }: { params: Prom
         </nav>
       )}
       {aba.subs && sub && <SubAbas base={`/${id}`} subs={aba.subs} atual={sub} extra={extra} rotulo={`Abas de ${aba.nome}`} />}
-      {id === "agentes" ? <Agentes sub={sub} setor={um(q.setor)} /> : <Conteudo id={id} sub={sub} />}
+      {id === "agentes" ? <Agentes sub={sub} setor={um(q.setor)} /> : <Conteudo id={id} sub={sub} modo={modo} />}
     </Casca>
   );
 }
 
-function Conteudo({ id, sub }: { id: string; sub?: string }) {
+function Conteudo({ id, sub, modo }: { id: string; sub?: string; modo: Modo }) {
   const aba = acharAba(id);
+  const T = TELAS[id];
   const nomeSub = aba.subs?.find((s) => s.id === sub)?.nome;
   return (
     <div className="grid" style={{ gap: 16 }}>
       {id === "inicio" && sub === "resumo" && <ResumoInicio />}
       {id === "inicio" && sub === "tarefas" && <section className="card"><div className="hd"><h2>suas <i>tarefas</i></h2></div><Tarefas /></section>}
       {id === "inicio" && sub === "ver-depois" && <section className="card"><div className="hd"><h2>pra ver <i>depois</i></h2></div><VerDepois /></section>}
-      {id === "inicio" ? null : <section className="card">
+      {id === "inicio" ? null : T ? <T sub={sub ?? ""} modo={modo} /> : <section className="card">
         <div className="hd"><h2>{nomeSub ?? aba.nome} <i>em breve</i></h2><span className="tag ex">esqueleto</span></div>
         <p className="empty">{aba.vazio}</p>
       </section>}
