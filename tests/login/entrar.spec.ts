@@ -42,3 +42,11 @@ test("tela de entrar não tem rolagem lateral e o botão tem 44 px", async ({ pa
   expect(medidas.h).toBeGreaterThanOrEqual(44);
   await page.screenshot({ path: "/tmp/claude-0/s/734102179649/scratchpad/shots/entrar.png" });
 });
+
+test("link padrão do Supabase (callback) inválido volta para /entrar com aviso", async ({ page }) => {
+  await page.goto("/auth/callback?code=codigo-falso&next=//evil.com");
+  await expect(page).toHaveURL(/\/entrar\?erro=link$/);
+  await expect(page.locator("p[role=alert]")).toContainText("Esse link não funciona mais");
+  await page.goto("/auth/callback");
+  await expect(page).toHaveURL(/\/entrar\?erro=link$/);
+});

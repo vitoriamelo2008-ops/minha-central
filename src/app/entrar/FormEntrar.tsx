@@ -12,7 +12,7 @@ export function FormEntrar() {
     if (!email) return;
     setEstado("enviando");
     try {
-      const { error } = await criarClienteNavegador().auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+      const { error } = await criarClienteNavegador().auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: `${location.origin}/auth/callback` } });
       setEstado(error ? "erro" : "enviado");
     } catch {
       setEstado("erro");

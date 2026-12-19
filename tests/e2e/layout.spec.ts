@@ -41,6 +41,7 @@ test.describe("navegação", () => {
 
   test("Alt+3 leva a Digital", async ({ page }) => {
     await page.goto("/inicio");
+    await page.locator("html.pronto").waitFor(); // o menu já está ativo (hidratado)
     await page.keyboard.press("Alt+Digit3");
     await expect(page).toHaveURL(/\/digital$/);
   });
