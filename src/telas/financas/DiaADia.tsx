@@ -36,7 +36,7 @@ export function DiaADia({ modo }: { modo: Modo }) {
   const [mes, setMes] = useState(chaveMes());
   const [aviso, setAviso] = useState("");
   const [salvando, setSalvando] = useState(false);
-  const [f, setF] = useState({ tipo: "saida", valor: "", data: hojeISO(), cat: "outros", desc: "", conta: CONTAS[0], marca: "" });
+  const [f, setF] = useState({ tipo: "saida", valor: "", data: "", cat: "outros", desc: "", conta: CONTAS[0], marca: "" });
   const [previa, setPrevia] = useState<{ linhas: number; ignoradas: number; duplicadas: number; novas: NovoLancamento[] } | null>(null);
   const [msgImport, setMsgImport] = useState("");
   const arquivo = useRef<HTMLInputElement>(null);
@@ -49,7 +49,7 @@ export function DiaADia({ modo }: { modo: Modo }) {
   async function lancar(e: React.FormEvent) {
     e.preventDefault();
     if (salvando) return;
-    const r = montarLancamento({ ...f, cat: f.cat || "outros", modo, marca: modo === "negocios" ? f.marca : "" });
+    const r = montarLancamento({ ...f, data: f.data || hojeISO(), cat: f.cat || "outros", modo, marca: modo === "negocios" ? f.marca : "" });
     if (!r.ok) { setAviso(r.erro); return; }
     setAviso("");
     setSalvando(true);
@@ -93,7 +93,11 @@ export function DiaADia({ modo }: { modo: Modo }) {
       setPrevia(null);
       if (arquivo.current) arquivo.current.value = "";
     } catch {
-      setMsgImport("Não consegui salvar agora");
+      // parte das linhas pode já ter sido gravada: recalcula o que falta para não duplicar numa nova tentativa
+      const atuais = filtrarModo(dados.get("lancamentos") as never, modo) as unknown as { data: string; valor: number; desc: string }[];
+      const { novas, duplicadas } = removerDuplicadas(previa.novas, atuais);
+      setPrevia({ ...previa, novas, duplicadas: previa.duplicadas + duplicadas });
+      setMsgImport("Não consegui salvar tudo agora. Toque em Importar para tentar de novo só o que faltou.");
     }
     setSalvando(false);
   }
@@ -114,7 +118,7 @@ export function DiaADia({ modo }: { modo: Modo }) {
           <div><label className="f" htmlFor="lanc-valor">Valor</label>
             <input id="lanc-valor" type="text" inputMode="decimal" placeholder="0,00" maxLength={14} value={f.valor} onChange={(e) => set("valor", e.target.value)} /></div>
           <div><label className="f" htmlFor="lanc-data">Data</label>
-            <input id="lanc-data" type="date" value={f.data} onChange={(e) => set("data", e.target.value)} /></div>
+            <input id="lanc-data" type="date" value={f.data || hojeISO()} onChange={(e) => set("data", e.target.value)} /></div>
           <div><label className="f" htmlFor="lanc-cat">Categoria</label>
             <select id="lanc-cat" value={f.cat} onChange={(e) => set("cat", e.target.value)}>{cats.map((c) => <option key={c} value={c}>{nomeCategoria(c)}</option>)}</select></div>
           {modo === "negocios" && (

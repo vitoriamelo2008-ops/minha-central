@@ -112,11 +112,13 @@ describe("semente", () => {
     expect(sementeDisponivel({ cartoes: 1, dividas: 0, metas: 0 })).toBe(false);
     expect(sementeDisponivel({ cartoes: 0, dividas: 0, metas: 2 })).toBe(false);
   });
-  it("é idempotente (ids fixos)", async () => {
+  it("não repete nem sobrescreve: a segunda tentativa é recusada e nada muda", async () => {
     const d = criarDadosMemoria();
     await carregarSemente(d);
     const antes = Object.fromEntries(Object.keys(SEMENTE).map((c) => [c, d.get(c).length]));
-    await carregarSemente(d);
+    await d.put("dividas", "mp-emprestimo", { nome: "editada pela Vic" }, true);
+    await expect(carregarSemente(d)).rejects.toThrow();
+    expect(d.byId("dividas", "mp-emprestimo")?.nome).toBe("editada pela Vic");
     for (const c of Object.keys(SEMENTE)) expect(d.get(c)).toHaveLength(antes[c]);
     expect(d.get("cartoes")).toHaveLength(3);
     expect(d.get("dividas")).toHaveLength(2);

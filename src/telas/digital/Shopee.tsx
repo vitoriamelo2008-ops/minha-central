@@ -1,4 +1,5 @@
 "use client";
+import { agoraSP } from "@/lib/inicio";
 import { useState } from "react";
 import { useColecao, useDados } from "@/components/DadosProvider";
 import { brl, chaveDia, idShopee, parseNumero, totalMes } from "@/lib/digital";
@@ -14,7 +15,7 @@ const CONTAS: { id: string; nome: string; campos: Campo[] }[] = [
 function Conta({ conta }: { conta: (typeof CONTAS)[number] }) {
   const dados = useDados();
   const { lista, carregando } = useColecao("shopee");
-  const hoje = new Date();
+  const hoje = agoraSP();
   const dia = chaveDia(hoje);
   const [vals, setVals] = useState<Record<string, string>>({});
   const [aviso, setAviso] = useState("");
@@ -52,7 +53,7 @@ function Conta({ conta }: { conta: (typeof CONTAS)[number] }) {
 
 function Comissoes() {
   const { lista, carregando } = useColecao("shopee");
-  const hoje = new Date();
+  const hoje = agoraSP();
   const totais = CONTAS.map((c) => ({ c, t: totalMes(lista, c.id, hoje.getFullYear(), hoje.getMonth() + 1) }));
   const geral = Math.round(totais.reduce((s, x) => s + x.t, 0) * 100) / 100;
   return (

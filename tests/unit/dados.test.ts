@@ -96,3 +96,15 @@ describe("dados", () => {
     expect(f.removidos.length).toBe(1);
   });
 });
+
+describe("dados: falha ao carregar", () => {
+  it("avisa o ouvinte com erro=true em vez de fingir que a lista está vazia", async () => {
+    const f = falso();
+    (f.cliente as unknown as { from: () => unknown }).from = () => ({ select: () => ({ eq: () => ({ then: (ok: (r: unknown) => void) => ok({ data: null, error: { message: "x" } }) }) }) });
+    const d = criarDados(f.cliente);
+    const visto: boolean[] = [];
+    d.listen("tarefas", (_l, erro) => visto.push(!!erro));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(visto).toContain(true);
+  });
+});

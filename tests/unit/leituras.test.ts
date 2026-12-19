@@ -71,7 +71,8 @@ describe("registrarPaginas / desfazerPaginas", () => {
 describe("capa e utilidades", () => {
   it("só http(s)", () => {
     expect(capaValida("https://exemplo.com/a.jpg")).toBe("https://exemplo.com/a.jpg");
-    expect(capaValida("http://exemplo.com/a.jpg")).toBeTruthy();
+    expect(capaValida("http://exemplo.com/a.jpg")).toBeNull();
+    expect(capaValida("https://exemplo.com/a.jpg")).toBeTruthy();
     for (const ruim of ["javascript:alert(1)", "data:text/html,<b>", "ftp://x.com/a", "//x.com/a", "abc", "", "  ", 5, null, "https://" + "a".repeat(600) + ".com"]) expect(capaValida(ruim)).toBeNull();
   });
   it("cor e inicial estáveis", () => {

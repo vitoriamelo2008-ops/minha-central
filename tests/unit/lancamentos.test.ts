@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { limparDescricao } from "@/lib/lancamentos";
 import {
   parseValor, formatarBRL, totais, porCategoria, receitaPorMarca, parseExtratoCSV, removerDuplicadas, filtrarModo, filtrarMes,
   somarMes, nomeMes, parseData, hojeEhDia, montarLancamento, ordenarRecentes, chaveDedupe, type NovoLancamento,
@@ -140,5 +141,21 @@ describe("formulário e recorrentes", () => {
   });
   it("ordena do mais recente", () => {
     expect(ordenarRecentes([{ data: "2026-12-01", criado: 1 }, { data: "2026-12-02", criado: 1 }, { data: "2026-12-02", criado: 5 }]).map((x) => x.criado)).toEqual([5, 1, 1]);
+  });
+});
+
+describe("extrato: dados sensíveis e transferências (revisão)", () => {
+  it("limparDescricao tira CPF mascarado com • e Agência/Conta", () => {
+    const d = limparDescricao("Pix - FULANO - •••.123.456-•• - BANCO (0260) Agência: 1 Conta: 12345-6");
+    expect(d).not.toMatch(/123\.456|12345|Agência|Conta/i);
+  });
+  it("sem cabeçalho reconhecido, colunas de agência/conta/CPF não entram na descrição", () => {
+    const r = parseExtratoCSV("05/12/2026;Mercado;Ag 0001;Conta 12345-6;-25,90", "pessoal");
+    expect(r.linhas).toHaveLength(1);
+    expect(r.linhas[0].desc).not.toMatch(/0001|12345|Ag |Conta/i);
+  });
+  it("transferência entre contas e pagamento de fatura viram categoria transferencia", () => {
+    const r = parseExtratoCSV("data;descricao;valor\n05/12/2026;Transferência enviada;-100,00\n06/12/2026;Pagamento de fatura;-200,00\n07/12/2026;Padaria;-10,00", "pessoal");
+    expect(r.linhas.map((l) => l.cat)).toEqual(["transferencia", "transferencia", "outros"]);
   });
 });

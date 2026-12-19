@@ -120,8 +120,8 @@ export function Painel() {
   async function apagar(id: string, asset: string) {
     setAviso("");
     try {
-      await fotos.apagar(asset);
       await dados.del("visao", id);
+      await fotos.apagar(asset).catch(() => undefined); // o registro sai primeiro; sobra de arquivo é só lixo, nunca um card quebrado
     } catch (e) {
       setAviso(msg(e));
     }

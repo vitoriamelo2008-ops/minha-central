@@ -18,9 +18,9 @@ export function useDados(): Dados {
   return d;
 }
 
-export function useColecao(col: string): { lista: Registro[]; carregando: boolean } {
+export function useColecao(col: string): { lista: Registro[]; carregando: boolean; erro: boolean } {
   const d = useDados();
-  const [estado, setEstado] = useState<{ lista: Registro[]; carregando: boolean }>({ lista: [], carregando: true });
-  useEffect(() => d.listen(col, (lista) => setEstado({ lista, carregando: false })), [d, col]);
+  const [estado, setEstado] = useState<{ lista: Registro[]; carregando: boolean; erro: boolean }>({ lista: [], carregando: true, erro: false });
+  useEffect(() => d.listen(col, (lista, erro) => setEstado({ lista, carregando: false, erro: !!erro })), [d, col]);
   return estado;
 }

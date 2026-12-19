@@ -72,9 +72,10 @@ export function formatarBRL(v: number): string {
 
 /* ---------- datas ---------- */
 
+import { agoraSP } from "@/lib/inicio";
 const pad = (n: number) => String(n).padStart(2, "0");
-export const hojeISO = (d: Date = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-export const chaveMes = (d: Date = new Date()) => hojeISO(d).slice(0, 7);
+export const hojeISO = (d: Date = agoraSP()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+export const chaveMes = (d: Date = agoraSP()) => hojeISO(d).slice(0, 7);
 
 export function dataValida(iso: string): boolean {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
@@ -191,7 +192,8 @@ function dividir(linha: string, sep: string): string[] {
 export function limparDescricao(s: string): string {
   return s
     .replace(/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/g, " ")
-    .replace(/\*{2,}[\d.\-*]*/g, " ")
+    .replace(/[*•·●]{2,}[\d.\-*•·●]*/g, " ")
+    .replace(/\b(?:ag[eê]ncia|ag\.?|conta|cpf|cnpj)\s*:?\s*[\d.\-*•·●xX]+/gi, " ")
     .replace(/(?:\d[\s.\-]?){8,}/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -232,14 +234,14 @@ export function parseExtratoCSV(texto: string, modo: Modo, agora = Date.now()): 
       let vi = -1;
       for (let i = c.length - 1; i >= 0; i--) if (i !== di && /\d/.test(c[i]) && parseValor(c[i]) !== null) { vi = i; break; }
       if (vi >= 0) valor = parseValor(c[vi]);
-      desc = c.filter((_, i) => i !== di && i !== vi && !/^[\d.\-/*\s]*$/.test(c[i])).join(" ");
+      desc = c.filter((_, i) => i !== di && i !== vi && !/^[\d.\-/*\s]*$/.test(c[i]) && !/^\s*(ag[eê]ncia|ag\.?|conta|cpf|cnpj|cart[aã]o)\b/i.test(c[i])).join(" ");
     }
     if (!data || valor === null || valor === 0) { ignoradas++; continue; }
     linhas.push({
       tipo: valor < 0 ? "saida" : "entrada",
       valor: Math.abs(valor),
       data,
-      cat: "outros",
+      cat: /transfer[eê]ncia|\btransf\b|pagamento de fatura|pgto\.? fatura|fatura (?:do )?cart[aã]o/i.test(desc) ? CAT_TRANSFERENCIA : "outros",
       desc: limparDescricao(desc).slice(0, 80),
       conta: "extrato",
       modo,
@@ -279,7 +281,7 @@ export type Recorrente = {
   modo: Modo;
 };
 
-export function hojeEhDia(r: Pick<Recorrente, "freq" | "diaSemana" | "diaMes">, hoje: Date = new Date()): boolean {
+export function hojeEhDia(r: Pick<Recorrente, "freq" | "diaSemana" | "diaMes">, hoje: Date = agoraSP()): boolean {
   if (r.freq === "semanal") return typeof r.diaSemana === "number" && hoje.getDay() === r.diaSemana;
   if (typeof r.diaMes !== "number") return false;
   const ultimo = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0).getDate();

@@ -1,4 +1,5 @@
 "use client";
+import { useOcupado } from "@/components/useOcupado";
 import { useState } from "react";
 import type { Modo } from "@/telas/tipos";
 import { useColecao, useDados } from "@/components/DadosProvider";
@@ -15,16 +16,17 @@ const t = (v: unknown) => (typeof v === "string" ? v : "");
 const n = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 const dataBR = (p: string) => p.split("-").reverse().join("/");
 
-function Guardar({ nome, onGuardar }: { nome: string; onGuardar: (v: number) => Promise<unknown> }) {
+function Guardar({ nome, onGuardar }: { nome: string; onGuardar: (v: number) => Promise<boolean> }) {
   const [v, setV] = useState("");
   const [erro, setErro] = useState("");
+  const { rodar } = useOcupado();
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     const x = parseNumero(v);
     if (x === null || x <= 0) return setErro("Digite um valor maior que zero");
     setErro("");
-    await onGuardar(x);
-    setV("");
+    const ok = await rodar(() => onGuardar(x));
+    if (ok) setV("");
   }
   return (
     <form onSubmit={enviar} noValidate>

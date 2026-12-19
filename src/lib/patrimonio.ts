@@ -89,6 +89,11 @@ export function sementeDisponivel(contagens: { cartoes: number; dividas: number;
 
 /** Grava os dados iniciais com ids fixos (tocar de novo só sobrescreve os mesmos registros). */
 export async function carregarSemente(dados: Dados): Promise<void> {
+  // confere de novo no banco: só grava se as três coleções estiverem mesmo vazias
+  for (const col of ["cartoes", "dividas", "metas"]) {
+    await dados.carregar(col);
+    if (dados.get(col).length > 0) throw new Error("Já existem dados");
+  }
   for (const [col, itens] of Object.entries(SEMENTE)) {
     for (const it of itens) await dados.put(col, it.id, it.data);
   }

@@ -36,3 +36,10 @@ export function diasPara2027(hoje: Date = new Date()): number {
   const a = Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
   return Math.max(0, Math.round((Date.UTC(2027, 0, 1) - a) / 86400000));
 }
+
+/** "Agora" no relógio de São Paulo: um Date cujos campos locais (dia, hora...) são os de lá, qualquer que seja o fuso do aparelho. */
+export function agoraSP(ref: Date = new Date()): Date {
+  const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(ref);
+  const g = (t: string) => Number(p.find((x) => x.type === t)?.value);
+  return new Date(g("year"), g("month") - 1, g("day"), g("hour"), g("minute"), g("second"));
+}

@@ -1,4 +1,5 @@
 "use client";
+import { useOcupado } from "@/components/useOcupado";
 import { useState } from "react";
 import type { Modo } from "@/telas/tipos";
 import { useColecao, useDados } from "@/components/DadosProvider";
@@ -16,16 +17,17 @@ const CAMPOS: Campo[] = [
 const t = (v: unknown) => (typeof v === "string" ? v : "");
 const n = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
-function Abater({ nome, onAbater }: { nome: string; onAbater: (v: number) => Promise<unknown> }) {
+function Abater({ nome, onAbater }: { nome: string; onAbater: (v: number) => Promise<boolean> }) {
   const [v, setV] = useState("");
   const [erro, setErro] = useState("");
+  const { rodar } = useOcupado();
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     const x = parseNumero(v);
     if (x === null || x <= 0) return setErro("Digite um valor maior que zero");
     setErro("");
-    await onAbater(x);
-    setV("");
+    const ok = await rodar(() => onAbater(x));
+    if (ok) setV("");
   }
   return (
     <form onSubmit={enviar} noValidate>

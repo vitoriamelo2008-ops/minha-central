@@ -1,4 +1,5 @@
 "use client";
+import { useOcupado } from "@/components/useOcupado";
 import { useState, type CSSProperties } from "react";
 import type { PropsTela } from "@/telas/tipos";
 import { useColecao, useDados } from "@/components/DadosProvider";
@@ -57,6 +58,7 @@ export function Tela({ modo }: PropsTela) {
   const lendo = livros.filter((l) => l.status === "lendo");
   const escolhido = lendo.some((l) => l.id === livroSel) ? livroSel : (lendo[0]?.id ?? "");
 
+  const { rodar } = useOcupado();
   async function registrar() {
     const n = lerPaginas(pag);
     if (!escolhido) return setAviso("Escolha um livro que você está lendo");
@@ -65,20 +67,20 @@ export function Tela({ modo }: PropsTela) {
     if (!livro) return setAviso(ERRO);
     const r = registrarPaginas(livro, n, hoje);
     if (!r) return setAviso("Esse livro já está completo");
-    await tentar(async () => {
+    await rodar(() => tentar(async () => {
       await dados.put("leituras", null, { dia: hoje, livro: escolhido, paginas: r.paginas, criado: Date.now() });
       await dados.put("livros", escolhido, r.patch, true);
       setPag("");
       setMsg(r.terminou ? `Terminou "${livro.titulo}"! 🎉` : `${r.paginas} páginas registradas`);
-    });
+    }));
   }
 
   async function apagarRegistro(reg: Leitura & { id: string }) {
-    await tentar(async () => {
+    await rodar(() => tentar(async () => {
       const livro = reg.livro ? (dados.byId("livros", reg.livro) as unknown as Livro | undefined) : undefined;
       await dados.del("leituras", reg.id);
       if (livro) await dados.put("livros", livro.id, desfazerPaginas(livro, num(reg.paginas)), true);
-    });
+    }));
   }
 
   async function adicionar() {
@@ -87,7 +89,7 @@ export function Tela({ modo }: PropsTela) {
     const total = novo.paginas.trim() ? lerPaginas(novo.paginas) : 0;
     if (total === null) return setAviso("Número de páginas inválido");
     const capa = novo.capa.trim() ? capaValida(novo.capa) : "";
-    if (capa === null) return setAviso("O link da capa precisa começar com http:// ou https://");
+    if (capa === null) return setAviso("O link da capa precisa começar com https://");
     await tentar(async () => {
       await dados.put("livros", null, {
         titulo, autor: novo.autor.trim().slice(0, 80), paginas: total, lidas: 0, tipo: novo.tipo, status: novo.status,

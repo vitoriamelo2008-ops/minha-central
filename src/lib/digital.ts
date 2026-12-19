@@ -1,4 +1,5 @@
 /** Lógica pura da aba Digital (sem rede, sem IA). */
+import { parseNumero as parseNumeroBR } from "@/lib/patrimonio";
 
 export type Marca = { id: string; nome: string; rede: string; cliente: boolean };
 export const MARCAS: readonly Marca[] = [
@@ -44,12 +45,10 @@ export function ideiaParaPost(i: Record<string, unknown>, agora: number): NovaPo
   return { marca, titulo, formato, status: "ideia", texto: "", criado: agora };
 }
 
-/** "1.234,56" → 1234.56. Vazio, texto, negativo ou infinito → null. */
+/** "1.234,56" → 1234.56; "91.49" → 91.49. Vazio, texto, negativo ou infinito → null. */
 export function parseNumero(v: string): number | null {
-  const s = v.trim().replace(/\s/g, "");
-  if (!s || !/^[\d.,]+$/.test(s)) return null;
-  const n = Number(s.replace(/\./g, "").replace(",", "."));
-  return Number.isFinite(n) && n >= 0 ? n : null;
+  const n = parseNumeroBR(v);
+  return n !== null && n >= 0 ? n : null;
 }
 
 export function chaveDia(d: Date): string {

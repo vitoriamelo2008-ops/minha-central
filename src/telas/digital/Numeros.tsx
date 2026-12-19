@@ -1,4 +1,5 @@
 "use client";
+import { agoraSP } from "@/lib/inicio";
 import { useState } from "react";
 import { useColecao, useDados } from "@/components/DadosProvider";
 import { MARCAS, chaveDia, idNumero, parseNumero, sparkline, ultimosDias, type Marca } from "@/lib/digital";
@@ -16,7 +17,7 @@ export function Spark({ valores, rotulo }: { valores: (number | null)[]; rotulo:
 export function BlocoNumeros({ marca }: { marca: Marca }) {
   const dados = useDados();
   const { lista, carregando } = useColecao("numeros");
-  const hoje = new Date();
+  const hoje = agoraSP();
   const dia = chaveDia(hoje);
   const doDia = lista.find((n) => n.id === idNumero(marca.id, dia));
   const [seg, setSeg] = useState("");

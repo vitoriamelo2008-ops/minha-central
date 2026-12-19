@@ -138,3 +138,15 @@ describe("shopee: total do mês", () => {
     expect(chaveDia(new Date(2026, 0, 5))).toBe("2026-01-05");
   });
 });
+
+describe("parseNumero (ponto como decimal)", () => {
+  it("'91.49' é 91,49 e não 9149; '12.5' é 12,5; '1.234,56' continua certo", async () => {
+    const { parseNumero } = await import("@/lib/digital");
+    expect(parseNumero("91.49")).toBe(91.49);
+    expect(parseNumero("12.5")).toBe(12.5);
+    expect(parseNumero("1.234,56")).toBe(1234.56);
+    expect(parseNumero("1.234")).toBe(1234);
+    expect(parseNumero("-3")).toBeNull();
+    expect(parseNumero("abc")).toBeNull();
+  });
+});

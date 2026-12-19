@@ -31,6 +31,8 @@ export function Semente() {
 
   if (estado === "pronto") return <p className="note" role="status">Pronto! Seus dados iniciais foram carregados.</p>;
   const carregando = cartoes.carregando || dividas.carregando || metas.carregando;
+  // se não deu para ler o banco, "vazio" pode ser mentira: não oferece a semente
+  if (cartoes.erro || dividas.erro || metas.erro) return null;
   if (carregando || !sementeDisponivel({ cartoes: cartoes.lista.length, dividas: dividas.lista.length, metas: metas.lista.length })) return null;
 
   return (

@@ -30,3 +30,12 @@ describe("inicio", () => {
     expect(diasPara2027(new Date(2027, 5, 1))).toBe(0);
   });
 });
+
+describe("agoraSP", () => {
+  it("devolve um Date cujos campos locais são a hora de São Paulo", async () => {
+    const { agoraSP } = await import("@/lib/inicio");
+    const ref = new Date("2026-12-20T02:30:00Z"); // 23:30 de 19/12 em São Paulo (UTC-3)
+    const d = agoraSP(ref);
+    expect([d.getFullYear(), d.getMonth(), d.getDate(), d.getHours()]).toEqual([2026, 11, 19, 23]);
+  });
+});

@@ -187,3 +187,46 @@ describe("Milhas e Cartões", () => {
     expect(d.get("cartoes")).toHaveLength(0);
   });
 });
+
+describe("Semente com falha ao carregar", () => {
+  it("não oferece o botão quando não deu para saber se as coleções estão vazias", async () => {
+    const d = criarDadosMemoria();
+    const orig = d.listen;
+    d.listen = (col, fn) => orig(col, (l) => (fn as (l: unknown[], erro?: boolean) => void)(l, true));
+    montar(<Semente />, d);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.queryByText("Carregar meus dados iniciais")).toBeNull();
+  });
+  it("carregarSemente recusa gravar se alguma coleção já tem dados", async () => {
+    const d = criarDadosMemoria();
+    await d.put("dividas", "x", { nome: "minha" });
+    const { carregarSemente } = await import("@/lib/patrimonio");
+    await expect(carregarSemente(d)).rejects.toThrow();
+    expect(d.get("cartoes")).toEqual([]);
+  });
+});
+
+describe("toque duplo e falha", () => {
+  it("Abater duas vezes seguidas abate uma só; campo só limpa se salvou", async () => {
+    const d = criarDadosMemoria();
+    await d.put("dividas", "d1", { nome: "Emp", valor: 100, parcelas: 3, pagas: 0, falta: 300 });
+    montar(<Dividas modo="pessoal" />, d);
+    const u = userEvent.setup();
+    const campo = await screen.findByLabelText(/Valor para abater de Emp/);
+    await u.type(campo, "50");
+    const btn = campo.closest("form")!.querySelector("button[type=submit], button:not([type])") as HTMLButtonElement;
+    await u.dblClick(btn);
+    await waitFor(() => expect(d.byId("dividas", "d1")?.falta).toBe(250));
+  });
+  it("Abater com banco falhando mantém o valor digitado e mostra o aviso", async () => {
+    const d = criarDadosMemoria();
+    await d.put("dividas", "d1", { nome: "Emp", valor: 100, parcelas: 3, pagas: 0, falta: 300 });
+    montar(<Dividas modo="pessoal" />, d);
+    d.put = async () => { throw new Error("Não consegui salvar agora"); };
+    const u = userEvent.setup();
+    const campo = (await screen.findByLabelText(/Valor para abater de Emp/)) as HTMLInputElement;
+    await u.type(campo, "50{Enter}");
+    expect((await screen.findAllByRole("alert")).length).toBeGreaterThan(0);
+    expect(campo.value).toBe("50");
+  });
+});

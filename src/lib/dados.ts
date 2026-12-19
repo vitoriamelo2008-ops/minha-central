@@ -13,7 +13,7 @@ type Mudanca = { eventType: string; new: { id?: string; data?: Record<string, un
  */
 export function criarDados(sb: ClienteDados) {
   const cache = new Map<string, Map<string, Record<string, unknown>>>();
-  const ouvintes = new Map<string, Set<(l: Registro[]) => void>>();
+  const ouvintes = new Map<string, Set<(l: Registro[], erro?: boolean) => void>>();
 
   const colecao = (col: string) => {
     let c = cache.get(col);
@@ -57,11 +57,11 @@ export function criarDados(sb: ClienteDados) {
   const canais = new Map<string, { canal: ReturnType<ClienteDados["channel"]> }>();
 
   /** Entrega a lista atual e depois cada mudança (inclusive de outro aparelho). Devolve a função que cancela. */
-  function listen(col: string, fn: (l: Registro[]) => void): () => void {
+  function listen(col: string, fn: (l: Registro[], erro?: boolean) => void): () => void {
     let set = ouvintes.get(col);
     if (!set) ouvintes.set(col, (set = new Set()));
     set.add(fn);
-    carregar(col).catch(() => fn(get(col)));
+    carregar(col).catch(() => fn(get(col), true));
     // Um canal só por coleção: duas telas ouvindo a mesma coleção não podem criar dois canais com o mesmo nome.
     if (!canais.has(col)) {
       const canal = sb

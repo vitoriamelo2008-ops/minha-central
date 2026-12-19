@@ -1,4 +1,6 @@
 "use client";
+import { useOcupado } from "@/components/useOcupado";
+import { agoraSP } from "@/lib/inicio";
 import { useState } from "react";
 import type { Modo } from "@/telas/tipos";
 import { useColecao, useDados } from "@/components/DadosProvider";
@@ -25,7 +27,7 @@ export function Marcas({ modo }: { modo: Modo }) {
   const total = porMarca.reduce((a, x) => a + Math.round(x.valor * 100), 0) / 100;
   const maximo = Math.max(0.01, ...porMarca.map((x) => x.valor));
   const fixos = filtrarModo(rec.lista as unknown as Recorrente[], modo);
-  const hoje = new Date();
+  const hoje = agoraSP();
   const deHoje = fixos.filter((r) => hojeEhDia(r, hoje));
   const set = (k: string, v: string) => setF((o) => ({ ...o, [k]: v }));
 
@@ -60,14 +62,15 @@ export function Marcas({ modo }: { modo: Modo }) {
     });
   }
 
+  const { rodar } = useOcupado();
   async function receber(r: Recorrente) {
     const id = r.id as string;
     const v = valores[id] !== undefined ? parseValor(valores[id]) : r.valor ?? null;
     if (v === null || v <= 0) { setAviso("Digite quanto você recebeu, como 150,00."); return; }
-    await tentar(async () => {
+    await rodar(() => tentar(async () => {
       await dados.put("lancamentos", null, { tipo: "entrada", valor: v, data: hojeISO(hoje), cat: CAT_PATROA, desc: r.nome.slice(0, 80), conta: "Pix", modo, ...(r.marca ? { marca: r.marca } : {}), criado: Date.now() });
       setValores((o) => ({ ...o, [id]: "" }));
-    });
+    }));
   }
 
   return (

@@ -139,3 +139,22 @@ describe("Marcas", () => {
     expect(d.get("lancamentos")[0]).toMatchObject({ tipo: "entrada", valor: 150.5, cat: "cliente/patroa", marca: "mvic", modo: "negocios" });
   });
 });
+
+describe("importação interrompida no meio", () => {
+  it("depois de uma falha, o botão passa a oferecer só o que faltou (sem duplicar)", async () => {
+    const d = criarDadosMemoria();
+    const u = userEvent.setup();
+    montar(<DiaADia modo="pessoal" />, d);
+    const csv = "Data;Descrição;Valor\n01/12/2026;A;-1,00\n02/12/2026;B;-2,00\n03/12/2026;C;-3,00";
+    await u.upload(screen.getByLabelText(/Arquivo CSV/), new File([csv], "e.csv", { type: "text/csv" }));
+    await screen.findByRole("button", { name: /Importar 3/ });
+    const orig = d.put.bind(d);
+    let n = 0;
+    d.put = async (...a: Parameters<typeof orig>) => { if (++n === 2) throw new Error("x"); return orig(...a); };
+    await u.click(screen.getByRole("button", { name: /Importar 3/ }));
+    await screen.findByRole("button", { name: /Importar 2/ });
+    d.put = orig;
+    await u.click(screen.getByRole("button", { name: /Importar 2/ }));
+    await waitFor(() => expect(d.get("lancamentos")).toHaveLength(3));
+  });
+});

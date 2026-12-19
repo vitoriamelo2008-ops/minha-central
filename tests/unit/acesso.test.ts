@@ -34,3 +34,19 @@ describe("acesso", () => {
     expect(re.test("/inicio")).toBe(true);
   });
 });
+
+describe("caminhoInterno: caracteres de controle", () => {
+  it("recusa tab, quebra de linha e barra invertida escondendo outro site", async () => {
+    const { caminhoInterno } = await import("@/lib/acesso");
+    for (const n of ["/\t/evil.com", "/\n/evil.com", "/\r/evil.com", "/a\\b", "/\\/evil.com"]) {
+      expect(caminhoInterno(n)).toBe("/inicio");
+    }
+    expect(caminhoInterno("/financas?aba=dividas")).toBe("/financas?aba=dividas");
+  });
+  it("o resultado sempre aponta para a própria origem", async () => {
+    const { caminhoInterno } = await import("@/lib/acesso");
+    for (const n of ["/\t/evil.com", "/%09/evil.com", "//evil.com", "/ok"]) {
+      expect(new URL(caminhoInterno(n), "https://meu.site").origin).toBe("https://meu.site");
+    }
+  });
+});

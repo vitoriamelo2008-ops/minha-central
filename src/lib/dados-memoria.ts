@@ -3,7 +3,7 @@ import type { Dados, Registro } from "@/lib/dados";
 /** Mesma interface do `criarDados`, mas só na memória (prévia sem Supabase e testes). */
 export function criarDadosMemoria(): Dados {
   const cols = new Map<string, Map<string, Record<string, unknown>>>();
-  const ouvintes = new Map<string, Set<(l: Registro[]) => void>>();
+  const ouvintes = new Map<string, Set<(l: Registro[], erro?: boolean) => void>>();
   const col = (c: string) => {
     let m = cols.get(c);
     if (!m) cols.set(c, (m = new Map()));

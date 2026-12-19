@@ -133,7 +133,7 @@ export function capaValida(url: unknown): string | null {
   if (!s || s.length > 500) return null;
   try {
     const u = new URL(s);
-    if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+    if (u.protocol !== "https:") return null;
     if (!u.hostname) return null;
     return u.toString();
   } catch {
