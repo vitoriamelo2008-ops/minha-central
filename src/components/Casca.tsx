@@ -3,6 +3,7 @@ import type { Aba } from "@/config/abas";
 import { Adesivo } from "./Adesivo";
 import { configSupabase } from "@/lib/supabase/config";
 import { Menu } from "./Menu";
+import { DadosProvider } from "./DadosProvider";
 
 function dataDeHoje() {
   return new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "numeric", month: "short", timeZone: "America/Sao_Paulo" }).format(new Date());
@@ -31,7 +32,7 @@ export function Casca({ aba, children }: { aba: Aba; children: ReactNode }) {
             ))}
           </div>
         </div>
-        <main className="wrap" id="conteudo">{children}</main>
+        <main className="wrap" id="conteudo"><DadosProvider>{children}</DadosProvider></main>
       </div>
     </div>
   );
