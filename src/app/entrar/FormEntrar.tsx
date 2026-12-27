@@ -1,35 +1,75 @@
+
 "use client";
+
 import { useState } from "react";
-import { normalizarEmail } from "@/lib/acesso";
 import { criarClienteNavegador } from "@/lib/supabase/client";
 
+// Conta única autorizada para esta central pessoal.
+const EMAIL_DA_CONTA = "vitoriamelo_2008@icloud.com";
+
 export function FormEntrar() {
-  const [estado, setEstado] = useState<"livre" | "enviando" | "enviado" | "erro">("livre");
+  const [estado, setEstado] = useState<"livre" | "entrando" | "erro">("livre");
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const email = normalizarEmail(String(new FormData(e.currentTarget).get("email") ?? ""));
-    if (!email) return;
-    setEstado("enviando");
+
+    const senha = String(
+      new FormData(e.currentTarget).get("senha") ?? ""
+    );
+
+    if (!senha) return;
+
+    setEstado("entrando");
+
     try {
-      const { error } = await criarClienteNavegador().auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: `${location.origin}/auth/callback` } });
-      setEstado(error ? "erro" : "enviado");
+      const { error } =
+        await criarClienteNavegador().auth.signInWithPassword({
+          email: EMAIL_DA_CONTA,
+          password: senha,
+        });
+
+      if (error) {
+        setEstado("erro");
+        return;
+      }
+
+      window.location.assign("/inicio");
     } catch {
       setEstado("erro");
     }
   }
 
-  if (estado === "enviado")
-    return <p className="note" role="status"><b>Pronto!</b> Se esse e-mail for o liberado, o link chega em instantes. Abra o e-mail neste aparelho e toque no link. Olhe também o spam.</p>;
-
   return (
     <form onSubmit={enviar} className="grid" style={{ gap: 12 }}>
       <div>
-        <label className="f" htmlFor="email">Seu e-mail</label>
-        <input id="email" name="email" type="email" inputMode="email" autoComplete="email" required placeholder="voce@exemplo.com" />
+        <label className="f" htmlFor="senha">
+          Sua senha
+        </label>
+
+        <input
+          id="senha"
+          name="senha"
+          type="password"
+          autoComplete="current-password"
+          required
+          autoFocus
+          placeholder="Digite sua senha"
+        />
       </div>
-      {estado === "erro" && <p className="note" role="alert">Não consegui mandar o link agora. Confira o e-mail e tente de novo.</p>}
-      <button className="btn" type="submit" disabled={estado === "enviando"}>{estado === "enviando" ? "Enviando…" : "Mandar link para o meu e-mail"}</button>
+
+      {estado === "erro" && (
+        <p className="note" role="alert">
+          Não consegui entrar. Confira sua senha e tente novamente.
+        </p>
+      )}
+
+      <button
+        className="btn"
+        type="submit"
+        disabled={estado === "entrando"}
+      >
+        {estado === "entrando" ? "Entrando…" : "Entrar"}
+      </button>
     </form>
   );
 }
