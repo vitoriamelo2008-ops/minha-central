@@ -46,6 +46,10 @@ export function Menu({ atual, comSair = false }: { atual: string; comSair?: bool
           </Link>
         ))}
       </nav>
+      <Link href="/integracoes/google" className="nv" title="Integrações">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 011 1v13H4V6a1 1 0 011-1zM8 13h3m2 0h3m-8 4h3" /></svg>
+        Integrações
+      </Link>
       {comSair && (
         <form action="/sair" method="post" className="sair">
           <button type="submit" className="theme" aria-label="Sair" title="Sair">
